@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labelmaker"
+version = "0.1.0"
+description = "Print labels on a USB Brother P-touch from a small GTK app"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10",
+    # pycups and PyGObject are provided by the distribution packages
+    # python3-cups and python3-gi; pip builds of them need C headers.
+    "pycups>=2.0",
+    "PyGObject>=3.42",
+]
+
+[project.scripts]
+labelmaker = "labelmaker.__main__:main"
+
+[tool.setuptools]
+packages = ["labelmaker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
