@@ -67,9 +67,10 @@ MEDIA_TYPES: dict[int, str] = {
     0xFF: "incompatible tape",
 }
 
-# Bit flags in the two error bytes.  Only "no media" and the all-clear have
-# been seen on this hardware; the rest are from the reference and are
-# reported verbatim rather than acted on.
+# Bit flags in the two error bytes.  Only the all-clear (both bytes 0x00)
+# has ever been seen on this hardware - an empty printer says nothing at all
+# rather than setting "no media".  The rest are from Brother's reference and
+# are reported verbatim rather than acted on.
 _ERRORS_1: tuple[tuple[int, str], ...] = (
     (0x01, "no tape cassette"),
     (0x02, "end of tape"),
@@ -227,12 +228,15 @@ def _read_reply(fd: int, deadline: float) -> PrinterStatus:
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            # Observed on a PT-2430PC: with the cover open and the cassette
-            # out it goes quiet rather than answering with the no-media flag,
-            # so a timeout is the ordinary signal for "cassette out".
+            # Measured on a PT-2430PC: with no cassette in it, it does not
+            # answer a status request at all - cover open or shut, 300s of
+            # silence - and starts answering again within a second of tape
+            # going back in, with no power cycle and no error flags.  So a
+            # timeout is the only signal for "no tape" on this printer; the
+            # no-media flag below is decoded but has never been seen.
             raise StatusUnavailable(
-                "the printer did not answer - its cover may be open, "
-                "or it may be busy"
+                "the printer did not answer - it may have no tape cassette, "
+                "or be busy printing"
             )
         if not select.select([fd], [], [], min(remaining, 0.1))[0]:
             continue
