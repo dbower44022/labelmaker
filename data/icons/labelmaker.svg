@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Label Maker application icon.
+
+       Keep every comment INSIDE this element. gdk-pixbuf identifies a file
+       by sniffing its first few hundred bytes, so a comment placed above
+       the <svg> tag pushes that tag out of the sniffing window and the
+       loader rejects the whole file as an unknown format - the icon then
+       falls back to a blank in the menu with no error anywhere. Measured:
+       344 bytes of leading comment was enough to break it.
+
+       A flat teal plate with a white label glyph, to sit naturally beside
+       the Mint-Y icons on this desktop.
+
+       Drawn for 24px, because that is the size Cinnamon's menu list uses;
+       48px looks after itself. That constraint set the design: an earlier
+       version had two lines of type, which looked better large but merged
+       into a smear by 24px, and a version without the punch hole was
+       cleaner still but read as a button rather than a label. One bold
+       line of type plus the hole keeps the meaning at the size that
+       matters. Nothing is rotated off the pixel grid, for the same
+       reason. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1aa7a7"/>
+      <stop offset="1" stop-color="#0c6464"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="32" y="32" width="448" height="448" rx="100" fill="url(#plate)"/>
+
+  <!-- the label -->
+  <rect x="104" y="188" width="304" height="136" rx="30" fill="#ffffff"/>
+
+  <!-- punched hole: the detail that says "label" and not "button" -->
+  <circle cx="150" cy="256" r="24" fill="#0c6464"/>
+
+  <!-- one bold line of type, set clear of the hole so the two do not
+       merge into one blob at menu size -->
+  <rect x="214" y="234" width="152" height="44" rx="22" fill="#0c6464"/>
+</svg>

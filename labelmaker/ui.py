@@ -45,7 +45,7 @@ class LabelWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application, initial_text: str = ""):
         super().__init__(application=app, title="Label Maker")
         self.set_default_size(620, 560)
-        self.set_icon_name("printer")
+        self.set_icon_name("labelmaker")
 
         self.settings = config.load()
         self._render_timer = 0
