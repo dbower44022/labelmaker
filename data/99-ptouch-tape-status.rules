@@ -1,0 +1,12 @@
+# Let the logged-in user read the PT-2430PC's status reply, so Label Maker
+# can ask the printer which tape cassette is loaded.
+#
+# The kernel gives the printer's node (/dev/usb/lpN) to root:lp, which is
+# write-only territory for CUPS.  Reading the status reply needs a handle on
+# the same node.  "uaccess" asks systemd-logind to put an ACL on it for
+# whoever is logged in at the seat, which is narrower than joining group lp:
+# it covers this one printer, and only while someone is actually logged in.
+#
+# Install as /etc/udev/rules.d/99-ptouch-tape-status.rules, then:
+#   sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usbmisc
+SUBSYSTEM=="usbmisc", KERNEL=="lp[0-9]*", ATTRS{idVendor}=="04f9", ATTRS{idProduct}=="202d", TAG+="uaccess"

@@ -14,6 +14,7 @@ from typing import Any
 APP_NAME = "labelmaker"
 DEFAULTS: dict[str, Any] = {
     "width_mm": 12,
+    "auto_width": True,
     "font_family": "DejaVu Sans",
     "bold": True,
     "fit_to_tape": True,

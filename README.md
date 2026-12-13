@@ -77,6 +77,40 @@ PT-2430PC, because it cannot be settled offline - `cupsfilter` reports a
 full-page raster, and the ptouch PPD declares no `Resolution`, so running
 the chain by hand falls back to 300 dpi and tells you nothing useful.
 
+## Reading the tape width
+
+The printer knows which cassette is in it, and will say so. Brother's raster
+protocol has a status request (`ESC i S`); the PT-2430PC answers with a
+32-byte frame whose eleventh byte is the cassette width in millimetres, plus
+the media type and two bytes of error flags. The exchange writes only
+invalidate, initialise and status-request, none of which feed or cut tape.
+
+With **Detect** ticked, the app asks every four seconds and follows the
+answer: swap a 24 mm cassette for a 6 mm one and the tape width changes
+under you, and because the type size is already fitted to the tape, the text
+resizes with it. Untick it to set the width by hand.
+
+CUPS cannot supply this. The ptouch driver never asks the printer, so the
+queue reports `marker-change-time = 0` and its `media-default` only echoes
+whatever `PageSize` the queue was configured with - a number from
+`lpadmin`, not from the hardware.
+
+Two things it needs, and one it cannot do:
+
+* **Access to the device node.** `/dev/usb/lpN` is `root:lp`, so an app
+  running as you cannot open it. Either install
+  `data/99-ptouch-tape-status.rules` into `/etc/udev/rules.d/`, which hands
+  this one printer to the logged-in user via an ACL, or add yourself to
+  group `lp` (wider - every printer - and needs a fresh login). Without
+  either, the app says so in its status line and leaves the width under
+  manual control rather than guessing.
+* **An idle printer.** The status request starts with an initialise command,
+  which would truncate a raster job in flight, so the app does not probe
+  while a job is going out.
+* **3.5 mm tape is reported but not selected.** The PT-2430PC takes it; the
+  ptouch PPD declares no page size for it. A width outside 6/9/12/18/24 is
+  shown in the status line and the width is left alone.
+
 ## Layout
 
 | File | Role |
