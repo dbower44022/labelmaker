@@ -71,6 +71,12 @@ scaled down rather than truncated, and the status line says so. On 24 mm tape
 this bites early: type tall enough to fill the tape makes eight characters
 longer than one page.
 
+A label *shorter* than the page costs only its own length: a 67 mm label
+feeds 67 mm of tape, not a padded-out 100 mm. This was measured on a real
+PT-2430PC, because it cannot be settled offline - `cupsfilter` reports a
+full-page raster, and the ptouch PPD declares no `Resolution`, so running
+the chain by hand falls back to 300 dpi and tells you nothing useful.
+
 ## Layout
 
 | File | Role |

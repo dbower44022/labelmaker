@@ -145,6 +145,9 @@ class PrintOptions:
             "MirrorPrint": "True" if self.mirror else "False",
             "AutoCut": "True" if self.auto_cut else "False",
             "ExtraMargin": f"{self.extra_margin_mm}mm",
+            # Scales the bitmap onto the tape without padding it out: a
+            # label shorter than the 100mm page feeds only its own length.
+            # Measured on hardware - see README, "Limits".
             "fit-to-page": "true",
         }
 
