@@ -7,6 +7,10 @@
 # whoever is logged in at the seat, which is narrower than joining group lp:
 # it covers this one printer, and only while someone is actually logged in.
 #
-# Install as /etc/udev/rules.d/99-ptouch-tape-status.rules, then:
+# The 65- prefix matters: systemd's 73-seat-late.rules is what turns a
+# uaccess tag into an ACL, and udev applies rules in lexical order, so a
+# file numbered above 73 sets the tag too late to have any effect.
+#
+# Install as /etc/udev/rules.d/65-ptouch-tape-status.rules, then:
 #   sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=usbmisc
 SUBSYSTEM=="usbmisc", KERNEL=="lp[0-9]*", ATTRS{idVendor}=="04f9", ATTRS{idProduct}=="202d", TAG+="uaccess"

@@ -99,7 +99,7 @@ Two things it needs, and one it cannot do:
 
 * **Access to the device node.** `/dev/usb/lpN` is `root:lp`, so an app
   running as you cannot open it. Either install
-  `data/99-ptouch-tape-status.rules` into `/etc/udev/rules.d/`, which hands
+  `data/65-ptouch-tape-status.rules` into `/etc/udev/rules.d/`, which hands
   this one printer to the logged-in user via an ACL, or add yourself to
   group `lp` (wider - every printer - and needs a fresh login). Without
   either, the app says so in its status line and leaves the width under
