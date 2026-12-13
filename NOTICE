@@ -1,0 +1,11 @@
+Label Maker
+Copyright 2026 Doug Bower
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This program drives a Brother P-touch through CUPS and imports pycups,
+which is licensed GPL-2.0-or-later. Apache-2.0 and GPL-2.0-only are not
+compatible, but pycups' "or later" allows GPL-3.0, with which Apache-2.0
+is compatible: this project's own source is Apache-2.0, while anyone
+distributing it together with pycups as one work should do so under
+GPL-3.0.

@@ -6,6 +6,9 @@ Comment=Print labels on the Brother P-touch
 Exec=@EXEC@
 Icon=printer
 Terminal=false
-Categories=Utility;Office;Printing;
-Keywords=label;printer;ptouch;brother;tape;ptouch;
+Categories=Utility;Printing;
+Keywords=label;printer;ptouch;brother;tape;
 StartupNotify=true
+# Matches GLib.set_prgname() in __main__.py, so the panel sees the
+# window and this launcher as the same application.
+StartupWMClass=Labelmaker

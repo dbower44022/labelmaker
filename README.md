@@ -156,3 +156,13 @@ adapter powers it, not the USB cable.
 
 **Labels come out blank** — wrong tape width selected, or the cassette is
 out of tape.
+
+## Licence
+
+Apache-2.0; see [LICENSE](LICENSE).
+
+One wrinkle worth knowing: this imports pycups, which is GPL-2.0-or-later.
+Apache-2.0 is incompatible with GPL-2.0-*only*, but pycups' "or later"
+permits GPL-3.0, and Apache-2.0 is compatible with that. So this source is
+Apache-2.0 and reusable on those terms, while anyone shipping it together
+with pycups as a single work should do so under GPL-3.0.
