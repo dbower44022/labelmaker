@@ -107,6 +107,13 @@ Two things it needs, and one it cannot do:
 * **An idle printer.** The status request starts with an initialise command,
   which would truncate a raster job in flight, so the app does not probe
   while a job is going out.
+* **An open cover reads as silence, not as an error.** The reply has a
+  no-media flag, but a PT-2430PC with its cover open and the cassette out
+  does not send a reply at all - it goes quiet until the cover is shut. So
+  the timeout, not the flag, is what "cassette out" looks like in practice,
+  and the app says the cover may be open. Measured during a cassette swap;
+  the no-media flag itself has never been seen on this printer, so the code
+  that decodes it is covered by tests rather than by hardware.
 * **3.5 mm tape is reported but not selected.** The PT-2430PC takes it; the
   ptouch PPD declares no page size for it. A width outside 6/9/12/18/24 is
   shown in the status line and the width is left alone.

@@ -227,8 +227,12 @@ def _read_reply(fd: int, deadline: float) -> PrinterStatus:
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
+            # Observed on a PT-2430PC: with the cover open and the cassette
+            # out it goes quiet rather than answering with the no-media flag,
+            # so a timeout is the ordinary signal for "cassette out".
             raise StatusUnavailable(
-                "the printer did not answer; it may be busy or switched off"
+                "the printer did not answer - its cover may be open, "
+                "or it may be busy"
             )
         if not select.select([fd], [], [], min(remaining, 0.1))[0]:
             continue
